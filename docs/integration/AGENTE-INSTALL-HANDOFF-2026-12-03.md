@@ -38,3 +38,11 @@ Trabaja solo en agntia-finanzas. Audita código actual y ramas antes de crear ar
 Construir el paquete declarativo con `npm pack ./integration/agente-module --ignore-scripts`. En el macroturno de verificación, instalar el tarball en un consumidor temporal e importar `@agntia-install/agntia-finanzas`. Para revertir el ensayo, quitar la dependencia y restaurar el lockfile desde el punto de partida del consumidor. Los artefactos de servicio usan sus mecanismos nativos. La huella SHA-256 identifica bytes y requiere cotejo con procedencia fiable antes de instalar.
 
 Para el conjunto de servicio, con las dependencias de desarrollo del workspace ya disponibles, usar `node integration/agente-module/pack-service.mjs <directorio-de-salida-nuevo>`. El script compila ESM/tipos en staging, resuelve referencias de workspace a las versiones del conjunto y empaqueta los tarballs sin scripts de ciclo de vida. Instalar el conjunto completo en el consumidor temporal. Conservar su lockfile para repetir el ensayo.
+
+## Macroturno de verificación · 2026-12-03
+
+- **GO condicionado.** Typecheck y 41 tests pasaron. Empaquetador ESM generó tarballs de core y contratos que se instalaron e importaron en consumidor limpio.
+- Base de campaña en GitHub: `b6bf85ef0afef61957c281d3bc84746ef77a3857`.
+- Evidencia común: Empaquetado npm del módulo declarativo, instalación offline en un consumidor temporal, importación ESM, estados deshabilitados, huellas reproducibles con ficheros sintéticos, rechazo de entradas inválidas y retirada del paquete comprobados.
+- Pendiente: Conectar el bridge del padre y verificar permisos y persistencia antes de usar datos financieros.
+- La calificación corresponde al alcance indicado. La integración con el registro y las autorizaciones de agente queda pendiente. Sin cambios de estado en el host, conectores reales ni despliegue.
