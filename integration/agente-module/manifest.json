@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "moduleId": "agntia-finanzas",
+  "domain": "finanzas",
+  "version": "0.1.0",
+  "kind": "service",
+  "state": "DECLARED",
+  "enabled": false,
+  "artifacts": [
+    {
+      "ecosystem": "npm",
+      "package": "@agntia-finanzas/contracts",
+      "sourceDirectory": "packages/contracts"
+    },
+    {
+      "ecosystem": "npm",
+      "package": "@agntia-finanzas/core",
+      "sourceDirectory": "packages/core"
+    }
+  ],
+  "sopReferences": [
+    "docs/README.md",
+    "docs/campaigns/35-sdk-typescript-hono-y-tools.md",
+    "docs/campaigns/36-bridge-de-agente-y-eventos.md"
+  ],
+  "capabilitySources": [
+    "docs/integration/AGENTE-BRIDGE.md",
+    "packages/contracts/src/index.ts",
+    "packages/core/src/index.ts"
+  ],
+  "capabilities": [],
+  "connectors": [
+    {
+      "category": "ERP y banca",
+      "state": "DECLARED",
+      "enabled": false
+    }
+  ]
+}
